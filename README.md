@@ -4,41 +4,57 @@
 
 <h1 align="center">屿岸别 (YuAnBie)</h1>
 
-<p align="center">一款基于 Tauri 2 与 Rust 打造的纯血 QQ 官方机器人桌面控制台</p>
+<p align="center">
+  <b>一款基于 Tauri 2 与 Rust 打造的新一代 QQ 官方机器人桌面控制台</b>
+</p>
 
 <p align="center">
-  <a href="https://github.com/RO-Series/YuAnBie/releases/latest"><img src="https://img.shields.io/badge/Download-v1.2.35-blue?style=flat-square" alt="Download" /></a>
+  <a href="https://github.com/RO-Series/YuAnBie/releases/latest"><img src="https://img.shields.io/badge/Download-v1.2.45-blue?style=flat-square" alt="Download" /></a>
   <img src="https://img.shields.io/badge/Platform-Windows-0078D6?style=flat-square" alt="Platform" />
   <img src="https://img.shields.io/badge/License-GPL--3.0-green?style=flat-square" alt="License" />
-  <img src="https://img.shields.io/badge/Tauri-2-24C8DB?style=flat-square" alt="Tauri 2" />
+  <img src="https://img.shields.io/badge/Tauri-2.0-24C8DB?style=flat-square&logo=tauri" alt="Tauri" />
   <img src="https://img.shields.io/badge/Rust-2024-orange?style=flat-square" alt="Rust" />
 </p>
 
 ---
 
-## ✨ 核心特性
+## ✨ v1.2.45 全新特性：小白化完全体
 
-- ⚡ **纯血官机**：原生对接 QQ 开放平台 API v2（WebSocket 网关 + HTTP OpenAPI），无需安装 NapCat、无需填写 QQID，AppID + AppSecret 即可上线。
-- 🧠 **极强扩展**：内置 SQLite 持久化与自研 AST 模板引擎，模板支持嵌套标签、参数替换、条件分支与整套异步业务流（`[cmd.…]` → 任务队列 → Outbox 重试）。
-- 🎁 **开箱即用**：随包预置 **13 条内置指令**——`菜单`、`查书`、`选择`、`番茄`、`点歌`、`选歌`、`签到`、`积分`、`积分记录`、`积分重试`、`授权查询`、`授权本群`、`取消授权`。
-- 🤖 **智能 Agent**：群级人格与唤醒词、上下文记忆（按群共享、可裁剪）、官方/自定义模型双模式，模型可调用 `findbook.search`、`findbook.download`、`fanqie.parse`、`book.variable.get` 等工具。
-- 💻 **桌面级体验**：极客终端风 UI、内置多标签终端（自定义 shell / 工作目录 / 启动参数 / 环境变量）、全局代理、系统托盘、主题与缩放记忆。
-- 🛡 **可控可观测**：任务、Outbox、变量、日志、通知全链路可查；AI 失败落库并在 Bot 卡片亮红点；日志页支持按级别/来源筛选、清屏与脱敏导出。
-- 🔐 **凭据安全**：AppSecret / Token / 代理密码统一进系统凭据库（SecretStore），导出配置自动剔除敏感字段。
+- 🧙‍♂️ **零代码指令配置**：全新「指令向导」与快捷插入栏，不懂代码也能配出强大机器人。
+- 🧪 **试运行 (Dry-run)**：在编辑器内直接模拟群友发消息，实时预览 AST 解析与 Markdown 渲染结果，不再需要去群里盲测。
+- 📦 **官方预设库**：一键导入「查书」「点歌」「完整菜单」等常用业务流，开箱即用。
+- 🌌 **记忆星图**：将 AI 长期记忆以动态星云图呈现，直观看到 AI 记住了什么。
+- 🎭 **AI 人格模板**：内置傲娇女友、高冷管家、沙雕群友、专业助手等预设人格，一键切换 AI 语气。
+- 🛡️ **防呆与纠错**：自动检测并一键修复缺失的 `[send]` 标签，高亮未识别变量。
 
-<!-- 截图: 概览页 -->
+## 📸 界面预览
+
+<div align="center">
+  <img src="assets/overview.png" alt="概览与监控" width="45%" />
+  <img src="assets/memory-constellation.png" alt="记忆星图" width="45%" />
+</div>
+<br/>
+<div align="center">
+  <img src="assets/business-commands.png" alt="小白化指令配置" width="45%" />
+  <img src="assets/ai-config.png" alt="AI 配置与人格预设" width="45%" />
+</div>
+
+---
+
+## 📖 简介
+
+**屿岸别** 是一个完全抛弃了 NapCat / OneBot 等历史包袱的现代桌面级 QQ 官机控制台。它基于 Rust 和高性能的 Tauri 2 框架开发，原生对接 QQ 开放平台 API v2，旨在为你提供最纯净、最稳定、极具极客风且**对新手极其友好**的机器人管理体验。
 
 ## 🚀 快速开始
 
-1. 前往 [Releases](https://github.com/RO-Series/YuAnBie/releases/latest) 下载 `.msi` 安装包或免安装版 `.exe`。
-2. 打开应用，在 **个人** 页点击「登录澄知账号」，浏览器完成 OAuth2 授权（PKCE，无 client_secret）。
-3. 登录后自动拉取官机列表与密钥，回到 **机器人** 页一键连接；状态依次经过 `connecting → identifying → ready`。
+1. **下载安装**：前往 [Releases](https://github.com/RO-Series/YuAnBie/releases/latest) 下载最新的 `.msi` 安装包或 `.exe` 便携版。
+2. **登录授权**：打开软件，前往「个人」页扫码登录澄知账号（OAuth2）。
+3. **拉取密钥**：授权后，系统会自动拉取你的官机 AppID 与 Secret 并存入系统安全存储。
+4. **一键连接**：在「机器人」页点击连接，进入「业务中心」一键导入预设指令，即可开始使用。
 
 > 系统要求：Windows 10/11 + WebView2 Runtime（系统通常自带）。数据默认落在 `%ProgramData%\屿岸别`。
 
-<!-- 截图: 机器人页 -->
-
-## 🧩 指令与模板示例
+## 🧩 指令与模板
 
 「查书」指令的完整模板只有两行，却同时完成了即时回复与异步任务派发：
 
@@ -48,43 +64,16 @@
 ```
 
 - `[send.…]` 是唯一的外发出口，所有可见输出必须写在里面；
-- `[arg]` 取触发词之后的全部参数，查询词里的点号（如 `云烟.v2`）会原样保留；
-- `[cmd.查书.搜索.[arg]]` 不直接回复，而是落一条任务，由后台 worker 执行搜索、写 `book.list` 变量，再由 `查书.下载` 发文件。
+- `[arg]` 取触发词之后的全部参数；
+- `[cmd.查书.搜索.[arg]]` 不直接回复，而是入一条任务，由后台 worker 执行搜索、写 `book.list` 变量，再由「选择」指令发送文件。
 
-支持的输出段：`text` / `markdown` / `image` / `record` / `video` / `file` / `json` / `button`，配合 `[newline]`、`[or]`、`[random]`、`[judge]`、`[userid]`、`[username]`、`[groupid]`、`[time.format]`、`[book.list]`、`[book.result.path]` 等标签组合。
+支持的输出段：`text` / `markdown` / `image` / `record` / `video` / `file` / `json` / `button`，配合 `[newline]`、`[or]`、`[random]`、`[judge]`、`[userid]`、`[username]`、`[groupid]`、`[time.format]`、`[book.list]`、`[book.result.*]` 等标签组合。
 
-<!-- 截图: 业务中心 · 指令与词库 -->
+## 🛠️ 技术栈
 
-## 🏗 技术栈
-
-| 层 | 选型 |
-|---|---|
-| 桌面壳 | Tauri 2（WebView2、单实例、系统托盘、自动更新） |
-| 核心 | Rust 2024（`ncd-domain` / `ncd-qqofficial` / `ncd-business` / `ncd-runtime`） |
-| 前端 | React 19 + TypeScript + Vite + Tailwind CSS |
-| 数据 | SQLite（WAL，schema 迁移至 v4）+ 系统凭据库 |
-| 协议 | QQ 开放平台 API v2（网关 WS + OpenAPI HTTP） |
-
-## 📦 目录速览
-
-```text
-crates/
-  ncd-domain/       跨边界数据模型（消息、协议、配置、终端）
-  ncd-qqofficial/   官方协议实现（网关、鉴权、事件归一化、脱敏）
-  ncd-business/     业务引擎（AST、指令/词库、任务、Outbox、查书/番茄/点歌、AI Agent）
-  ncd-runtime/      运行时（Bot 生命周期、终端、网络、迁移）
-src-tauri/          Tauri 命令层与窗口/托盘/更新
-src-ui/             React 控制台界面
-```
-
-## 🗺 路线图
-
-- [x] 官方协议直连与多 Bot 并发
-- [x] SQLite 业务引擎与 AST 模板
-- [x] AI Agent（记忆、工具调用、失败可观测）
-- [x] 内置指令与授权体系
-- [ ] 更细粒度的权限模型
-- [ ] Linux / macOS 打包
+- **前端**：React 19, TypeScript, Tailwind CSS, Radix UI, Zustand, react-force-graph
+- **后端**：Rust 2024, Tauri 2, Tokio, SQLx (SQLite), Reqwest
+- **协议**：QQ 开放平台 API v2（WebSocket 网关 + HTTP OpenAPI）
 
 ## 📄 开源协议
 
@@ -92,8 +81,9 @@ src-ui/             React 控制台界面
 
 ## 🙏 致谢
 
-- [Tauri](https://tauri.app/) · [Rust](https://www.rust-lang.org/) · [React](https://react.dev/) · [Vite](https://vitejs.dev/) · [SQLite](https://sqlite.org/)
-- 图标、协议与业务实现均来自本项目自身资产，未使用第三方品牌素材。
+- 感谢 [Tauri](https://tauri.app/) 提供强大的跨平台桌面框架。
+- 感谢 [Rust](https://www.rust-lang.org/) · [React](https://react.dev/) · [Vite](https://vitejs.dev/) · [SQLite](https://sqlite.org/) 等优秀开源项目。
+- 感谢所有为项目提供反馈和测试的群友。
 
 ---
 
